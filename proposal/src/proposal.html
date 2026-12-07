@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ascent Networks Proposal - Bay Queue Display Software</title>
+<!-- Poppins is loaded from Google Fonts, so the build machine needs internet access. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  /* Each .page is one fixed US Letter page (612 x 792 pt). Page breaks are manual:
+     if you add text, check the rendered PDF and move content between pages by hand. */
+  @page { size: 612pt 792pt; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; font-weight: 500; font-size: 11pt; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 612pt; height: 792pt; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .cover { position: absolute; left: 0; top: 0; width: 612pt; height: 792pt; }
+  .logo { position: absolute; left: 425pt; top: 12pt; width: 125pt; height: 42pt; }
+  .content { position: absolute; left: 72pt; top: 62pt; width: 468pt; }
+  .footer { position: absolute; left: 72pt; top: 729pt; width: 468pt; border-top: 0.75pt solid #d9d9d9; padding-top: 3pt; font-family: Arial, sans-serif; font-weight: 400; font-size: 10pt; color: #000; }
+  .footer b { font-weight: 700; }
+  .footer span { color: #7f7f7f; }
+
+  b, strong { font-weight: 700; }
+  h1 { font-size: 14pt; font-weight: 700; color: #1c4587; margin: 0; line-height: 20pt; }
+  h2 { font-size: 12pt; font-weight: 700; color: #1c4587; margin: 0; line-height: 19pt; }
+  h3 { font-size: 13pt; font-weight: 700; color: #000; margin: 0; line-height: 20pt; }
+  hr.rule { border: 0; border-top: 0.75pt solid #888; margin: 17pt 3pt 0 3pt; }
+  p { margin: 0; line-height: 19pt; text-align: justify; }
+  p.tight { line-height: 16.5pt; }
+  .ind { padding-left: 18pt; }
+
+  ul { list-style: none; margin: 0; padding: 0 0 0 35.5pt; }
+  ul li { position: relative; line-height: 16.5pt; --lh: 16.5pt; }
+  ul.loose li { line-height: 19pt; --lh: 19pt; }
+  ul li::before { content: ""; position: absolute; left: -16.5pt; top: calc((var(--lh) - 5pt) / 2 + 0.5pt); width: 5pt; height: 5pt; border-radius: 50%; background: #000; }
+
+  ol.terms { list-style: none; margin: 0; padding: 0 0 0 35.5pt; counter-reset: term; }
+  ol.terms li { position: relative; line-height: 19pt; text-align: justify; counter-increment: term; }
+  ol.terms li::before { content: counter(term, lower-alpha) "."; position: absolute; left: -18pt; top: 0; }
+
+  table.inv { border-collapse: collapse; width: 469pt; margin-top: 1pt; }
+  table.inv td, table.inv th { border: 1pt solid #000; padding: 0 5pt; height: 27.6pt; font-size: 11pt; font-weight: 500; text-align: left; vertical-align: middle; }
+  table.inv th { background: #1c4587; color: #fff; font-weight: 600; }
+  table.inv td.amt { text-align: center; }
+  table.inv tr.total td.lbl { background: #1c4587; color: #fff; font-weight: 600; text-align: right; height: 44pt; line-height: 16.5pt; }
+  table.inv tr.total td.amt { height: 44pt; }
+  .rupee { font-family: Arial, sans-serif; }
+
+  .sigtitle { text-align: center; font-size: 13pt; font-weight: 500; line-height: 19pt; }
+  .sigwrap { position: relative; height: 272pt; margin-top: 22pt; }
+  .sigbox { position: absolute; top: 0; height: 272pt; border: 0.75pt solid #efefef; border-bottom: 1pt solid #000; }
+  .sigbox.dev { left: 0; width: 218.5pt; }
+  .sigbox.cli { left: 248pt; width: 214pt; }
+  .sigbox .row { height: 27.7pt; line-height: 27.7pt; padding: 0 5pt; border-bottom: 1pt solid #000; white-space: nowrap; }
+  .sigbox .row.head { color: #1c4587; font-weight: 700; }
+  .sigbox .row.last { border-bottom: 0; }
+  .sigbox img { position: absolute; left: 42pt; top: 198pt; width: 140pt; height: 68pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: cover, an image of page 1 of the original template ============ -->
+<div class="page">
+  <img class="cover" src="cover.png" alt="Application Development. Submitted to: Mr. Ajaykumar B Bubna">
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <h1 style="margin-top:22pt">Project Scope</h1>
+    <hr class="rule">
+    <h2 style="margin-top:10pt">1. Need Assessment</h2>
+    <p class="ind" style="margin-top:1pt">The project requires development of a <b>desktop-based Bay Queue Display Software</b> for a tank-truck (TT) loading facility with 60 loading bays. The application will provide the authorized operator with a centralized interface to:</p>
+    <ul class="loose" style="margin-top:12pt">
+      <li>Enter TT numbers and assign loading bays manually.</li>
+      <li>Show the loading sequence and allocated bay on the <b>10-line display</b>.</li>
+      <li>Show the TT number on the <b>single-line display</b> at each loading bay.</li>
+      <li>Announce the TT number when it appears on the 10-line display.</li>
+      <li>Update all displays immediately when TT details are entered.</li>
+      <li>Track load status and remove a TT from the displays when it leaves.</li>
+      <li>Record entry, bay assignment, exit and stay time of each TT.</li>
+      <li>Generate queue and TT movement reports.</li>
+      <li>Activate the software through a <b>licence activation code</b>.</li>
+    </ul>
+    <p style="margin-top:12pt">The system will be a <b>common software</b> for both display types, supporting <b>60 single-line bay displays</b> and the 10-line display in the TT parking area.</p>
+    <p style="margin-top:12pt">This proposal covers <b>software only</b>. Display hardware, cabling and site installation are not part of this proposal.</p>
+    <p style="margin-top:12pt">The desktop application with manual TT entry will constitute <b>Phase 1</b> of the project.</p>
+    <p style="margin-top:12pt"><b>Phase 2</b> (optional, quoted separately) will extend the system with <b>RFID-based automation</b> of TT entry and exit.</p>
+    <h2 style="margin-top:14pt">2.Key Features</h2>
+    <h3 class="ind" style="margin-top:10pt; padding-left:16.5pt">2.1 Operator Console</h3>
+    <ul style="margin-top:11pt">
+      <li>TT number entry and bay assignment</li>
+      <li>Live bay-wise queue view</li>
+      <li>Load status update</li>
+      <li>Edit, re-assign and remove entries</li>
+    </ul>
+  </div>
+  <div class="footer">2 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <h3 style="margin-top:2pt">2.2 Bay Display Management (Single-Line)</h3>
+    <ul style="margin-top:11pt">
+      <li>TT number display on the allocated bay</li>
+      <li>Immediate update on TT entry</li>
+      <li>Scroll, flash and immediate display modes</li>
+      <li>Display cleared on TT exit</li>
+    </ul>
+    <h3 style="margin-top:14pt">2.3 Parking Area Display (10-Line)</h3>
+    <ul style="margin-top:11pt">
+      <li>Loading sequence with TT number and bay number</li>
+      <li>Immediate update on TT entry</li>
+      <li>Automatic refresh on TT exit</li>
+    </ul>
+    <h3 style="margin-top:14pt">2.4 Voice Announcement</h3>
+    <ul style="margin-top:11pt">
+      <li>Automatic TT number and bay number announcement</li>
+      <li>Repeat announcement option</li>
+      <li>Audio output to the client's PA system</li>
+    </ul>
+    <h3 style="margin-top:14pt">2.5 Truck Tracking</h3>
+    <ul style="margin-top:11pt">
+      <li>Entry, bay assignment and exit time logging</li>
+      <li>Stay time calculation</li>
+      <li>TT history search</li>
+    </ul>
+    <h3 style="margin-top:14pt">2.6 Reporting</h3>
+    <ul style="margin-top:11pt">
+      <li>Daily and date-range reports</li>
+      <li>Bay-wise and TT-wise reports</li>
+      <li>Filter-based reporting</li>
+      <li>PDF and Excel export</li>
+    </ul>
+    <h3 style="margin-top:14pt">2.7 Licence &amp; Activation</h3>
+    <ul style="margin-top:11pt">
+      <li>Code-based software activation</li>
+      <li>Machine-bound licence</li>
+      <li>Licence status display</li>
+    </ul>
+  </div>
+  <div class="footer">3 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 4 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <h3 style="margin-top:2pt">2.8 Administration</h3>
+    <ul style="margin-top:11pt">
+      <li>Bay and display mapping configuration</li>
+      <li>Serial port and communication settings</li>
+      <li>Display test utility</li>
+      <li>User login and system settings</li>
+    </ul>
+    <h2 style="margin-top:28pt">3. Technical Integrations</h2>
+    <ul style="margin-top:12pt">
+      <li><b>RS485 / RS232 serial communication</b> with TND/BLM series displays.</li>
+      <li><b>OEM display protocol</b> with checksum and ACK/NACK handling.</li>
+      <li>Support for <b>multiple serial lines</b> to address all 60 bay displays.</li>
+      <li><b>10-line display integration</b> as per the protocol supplied by the client/OEM.</li>
+      <li><b>Text-to-speech announcement</b> through the PC audio output.</li>
+      <li>Local database for queue, history and reports.</li>
+      <li>Architecture prepared for <b>future RFID integration</b>.</li>
+    </ul>
+    <h2 style="margin-top:28pt">4. Deliverables</h2>
+    <h3 style="margin-top:13pt; padding-left:35.5pt">Phase 1 – Desktop Application</h3>
+    <ul style="margin-top:12pt">
+      <li>Desktop Bay Queue Display Application</li>
+      <li>Local database</li>
+      <li>Single-line display integration layer</li>
+      <li>10-line display integration layer</li>
+      <li>Voice announcement module</li>
+      <li>Truck tracking and reporting module</li>
+      <li>Licence activation module</li>
+      <li>Display configuration and test utility</li>
+      <li>Testing on client-supplied hardware</li>
+      <li>Remote deployment support</li>
+      <li>User and installation documentation</li>
+    </ul>
+  </div>
+  <div class="footer">4 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 5 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <h3 style="margin-top:2pt; padding-left:35.5pt">Phase 2 – RFID Automation (Optional)</h3>
+    <ul style="margin-top:12pt">
+      <li>RFID reader integration at entry and exit points</li>
+      <li>TT tag registration</li>
+      <li>Automatic entry and exit logging</li>
+      <li>Automatic display update on TT exit</li>
+    </ul>
+    <p class="tight" style="margin-top:9pt; padding-left:35.5pt; text-align:left">Phase 2 is optional and will be quoted separately. It is not included in this project cost.</p>
+    <h1 style="margin-top:26pt; font-size:15pt">Financials</h1>
+    <h2 style="margin-top:9pt">Project Cost</h2>
+    <p class="tight" style="margin-top:17pt">Costs are based on the client's information and reflect the project's complexity and quality needs. We reserve the right to adjust the quote if project requirements change.</p>
+    <h2 style="margin-top:16pt">Invoicing Schedule</h2>
+    <p style="margin-top:6pt">All work conducted by us will be based on costs outlined in this proposal. Keeping a long-term relationship, we have devised the following payment schedule to make it more convenient for clients.</p>
+    <table class="inv">
+      <colgroup><col style="width:84pt"><col style="width:263pt"><col style="width:122pt"></colgroup>
+      <tr><th>Installments</th><th>Project Phase</th><th>Amount</th></tr>
+      <tr><td>1</td><td>Project Review &amp; Sign Off (40%)</td><td class="amt"><span class="rupee">₹</span>36,000</td></tr>
+      <tr><td>2</td><td>Application Development &amp; Demo (30%)</td><td class="amt"><span class="rupee">₹</span>27,000</td></tr>
+      <tr><td>3</td><td>UAT, Bug fix &amp; Go live (30%)</td><td class="amt"><span class="rupee">₹</span>27,000</td></tr>
+      <tr class="total"><td class="lbl" colspan="2">Total Cost<br>( Ninety Thousand Rupees)</td><td class="amt"><span class="rupee">₹</span>90,000</td></tr>
+    </table>
+    <h2 style="margin-top:18pt">Other Charge Areas</h2>
+    <ul class="loose" style="margin-top:9pt">
+      <li>Implementation of functionality outside that defined in the project scope.</li>
+      <li>Integration with external applications not mentioned in the project scope.</li>
+      <li>Additional licence activations beyond the first installation.</li>
+      <li>Display hardware, cabling, site installation and on-site visits.</li>
+    </ul>
+  </div>
+  <div class="footer">5 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 6 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <h2 style="margin-top:21pt">Maintenance</h2>
+    <p style="margin-top:1pt">Annual Maintenance &amp; Support: An annual maintenance fee of <span class="rupee">₹</span>20,000 will apply after the initial 1-month post-go-live support period. This covers bug fixes, basic application maintenance, and minor enhancements. Major feature additions, new integrations, or changes outside the approved project scope will be quoted separately.</p>
+    <h2 style="margin-top:20pt">Durations</h2>
+    <p style="margin-top:1pt">Project will be completed within 3 working weeks from receipt of the sample display hardware and protocol documentation from the client, with no additional changes in the requirement as stated above.</p>
+    <h2 style="margin-top:18pt">Conclusion</h2>
+    <p style="margin-top:5pt">We are looking forward to providing you exceptional services and perfect optimized solutions for your needs, prices are valid for 7 days from the date of this proposal. If you have any questions, please feel free to reach out to us. For a complete set of services that we offer please check our website at <a href="https://vizsoft.in" style="color:#0000ee">https://Vizsoft.in</a>.</p>
+    <h2 style="margin-top:18pt">Terms &amp; Conditions</h2>
+    <ol class="terms" style="margin-top:5pt">
+      <li>Vizsoft Global will start work on the project on receipt of a signed copy of this proposal indicating confirmation of order.</li>
+      <li>Project shall be executed as per the timeframe given in the section “Durations”. However, this is subject to the client providing timely input and feedback at various stages in the project. Failure by the client to do this can result in the project being rescheduled.</li>
+      <li>Vizsoft is not liable for the accuracy of any information provided by the client for the development of the project or any content provided by the client to be used on the same.</li>
+      <li>vizsoft assumes that the client has the right to use the content provided by it to be used on the project.</li>
+      <li>Vizsoft is not liable for any injury, financial loss or loss otherwise caused to any party as a result of them using the software/application/system.</li>
+    </ol>
+  </div>
+  <div class="footer">6 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 7 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <ol class="terms" style="margin-top:4pt; counter-reset: term 5">
+      <li>In the rare eventuality of it being mutually decided to cancel the project, the client will pay Vizsoft for all the completed milestones and also for the one currently being worked on.</li>
+      <li>The cost mentioned in this proposal is based on the requirements submitted by the client through email and direct conversations. Any changes in requirement will directly affect the cost of the project.</li>
+      <li>No direct or indirect contact will be made by the client or representatives of the client with any of the employees of the Vizsoft (while employed by Vizsoft or even after leaving the employment of Vizsoft) during or after completion of the project for any purpose not related to the project, without prior written consent from Vizsoft.</li>
+      <li>The client shall not provide any employment (permanent, temporary, part-time, full-time, or contractual) to any of the employee of Vizsoft (while employed by Vizsoft or even leaving the employment of Vizsoft) during or after the project, without prior written consent from Vizsoft.</li>
+      <li>The client is required to respond to Vizsoft ‘s request for feedback or inputs in a timely manner. The client understands that failure to do so may hinder Vizsoft ’s ability to perform according to the terms of the agreement and may also result in additional cost to Vizsoft. Therefore, in the event that a feedback or input is requested, but no communication or response in received by Vizsoft for 10 or more days, Vizsoft may give client a written notice to cure within 7 days or Vizsoft shall have the option to cancel the Project and charge the client for any actual cost incurred by Vizsoft due to client’s failure to respond or communicate as required.</li>
+      <li>The software is protected by a licence mechanism and will run only after activation with a code issued by Vizsoft. Each licence is valid for one installation on one machine, and the project cost includes one licence. The source code shall not be redistributed, sublicensed, transferred, or made available to any third party without prior written consent from Vizsoft.</li>
+      <li>The software is developed for commercial deployment by the client as part of their bay queue display solutions. The client may deploy the software for its customers and end users under valid licences. Vizsoft retains ownership of the underlying source code, frameworks, libraries, reusable components and intellectual property developed by Vizsoft, unless otherwise agreed in writing.</li>
+    </ol>
+  </div>
+  <div class="footer">7 <b>|</b> <span>Page</span></div>
+</div>
+
+<!-- ============ PAGE 8 ============ -->
+<div class="page">
+  <img class="logo" src="logo.png" alt="vizsoft">
+  <div class="content">
+    <ol class="terms" style="margin-top:4pt; counter-reset: term 12">
+      <li>The amount paid by the client will not be refunded by Vizsoft by any reason whatsoever. If the project has not yet started, the amount shall act as a credit note for any project the client requires within 180 days only. If the project began, then no amount shall be adjusted or reimbursed.</li>
+      <li>In case any invoice is overdue for more than 15 days, Vizsoft reserves the right to stop work without further communication.</li>
+      <li>Integration with third-party/OEM display hardware is subject to the availability of required protocols, technical documentation and sample hardware from the client or respective OEMs. Any limitations, changes or delays from them may affect the project timeline, scope or cost.</li>
+      <li>The scope of this proposal is limited to software. Display hardware, cabling, site installation and commissioning are the responsibility of the client. No on-site visit by Vizsoft is included; deployment support will be remote, and the software will be accepted on the sample hardware supplied by the client.</li>
+    </ol>
+    <div class="sigtitle" style="margin-top:26pt">SIGNATURE AND ACKNOWLEDGEMENT SECTION</div>
+    <p class="tight" style="text-align:left">IN WITNESS WHEREOF, the parties have executed this agreement effective from the date stated.</p>
+    <div class="sigwrap" style="margin-top:20pt">
+      <div class="sigbox dev">
+        <div class="row head">DEVELOPER</div>
+        <div class="row">Business: Alphavizsoft Global LLP</div>
+        <div class="row">Sign By: Mr. CHETHAN HN</div>
+        <div class="row">Designation: CEO</div>
+        <div class="row">Telephone: +91 9738858557</div>
+        <div class="row">Date: 01-12-2026</div>
+        <div class="row last">SIGNATURE</div>
+        <img src="sign.png" alt="signature">
+      </div>
+      <div class="sigbox cli">
+        <div class="row head">CLIENT</div>
+        <div class="row">Business Name:&nbsp; Ascent Networks</div>
+        <div class="row">Sign By: Mr. Ajaykumar B Bubna</div>
+        <div class="row">Designation: Founder</div>
+        <div class="row last">SIGNATURE</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">8 <b>|</b> <span>Page</span></div>
+</div>
+
+</body>
+</html>

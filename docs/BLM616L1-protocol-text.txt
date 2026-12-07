@@ -1,0 +1,83 @@
+--- page 1 ---
+Protocol for TND / BLM series of Bay Que Displays
+This Protocol are applicable for TND/BLM series of 1L, 2L And 3L Models.
+Introduction:
+1. Model TND/BLM 616 L1 has one line 16 x 192. This display can Display in English language only
+2. Model TND 213 L1 has one line: 16 x 160. These line can display English and Hindi or Regional
+language.
+3. Model TND 216 L3 has 3lines L1: 8x192(128) or 16x192(128), L2: 16x192(128) & L3: 16x192(128). .
+can display ~54 status messages in English on L1, Hindi on L2 & regional language on L3.
+4. It supports Commands. Send-Line-Data, Read-Line-Data, Clear-Display & LED Pattern Test.
+5. Send Line-Data with Effects:
+a. Scroll: Effect Code: ‘A’(fast)…’H’(slow)
+b. Immediate: Effect Code: ‘I’
+c. Flash & scroll: Effect code: ‘e’(fast)…’h’(slow) (‘a/b/c/d’ aren’t supported)
+d. Flash & Immediate: Effect Code: ‘i’
+e. Colour Selection*: Effect Code: ‘^1’ for Red, ‘^2’ for Green & ‘^3’ for Yellow (Amber) *
+Colour selection codes available only in RG displays.
+So any line with any number of characters can be displayed in scroll or in immediate mode,
+with/without flash.
+6. In scroll command, first X characters will be displayed in immediate mode for few seconds, and then it
+will start scrolling at selected speed till message is out of display, this will repeat endlessly.
+7. In Clear-Display command: Text-data (e.g. Truck-No) is replaced by “…..”
+8. There is switch setting on Line CPU cards, which allows to use upto 7 Display IDs: a, b, c, d, e, f & g.
+TND xx Protocol explained with BQD TEST utility:
+New Test Utility incorporates above functions, with command buttons in Pink.
+Display Test:
+(Refer to respective screens in Annex-1 at end of Doc)
+1. In display module,
+a. Default serial port is COM-1. It can be set to anything 1..99.
+b. Default Display ID is “a”, it can be changed in multi-display on 485 configuration.
+2. As different commands are executed, their respective ASCII strings and VB equivalents are shown in
+“SENT str” and “SENT bytes” windows. The responses from display are shown in “RESPONSE” and
+“RESPONSE bytes” windows.
+Communication Protocol
+Data integrity: Port: 8bits check sums used. While communication ACK/NACK sent.
+1. RS485 (A-B)/2wire / (A-B with RefGND-3wire, RECOMMENDED)
+..OR..
+2. RS232 (RX-TX-GND) 3wires.
+9600, n, 8, 1: No-Parity, No Hand-shaking, Half Duplex.
+Baud rate Settings:
+Protocol Codes:
+STX 02h Start of String syntax
+ETX 03h End of string syntax
+Dtd:201014
+--- page 2 ---
+ADR 61h/67h DSP-address syntax
+DAT 0fh Data follows syntax
+CMD 12h Command follows syntax
+CSUM xxh Checksum (variable) syntax / data
+Function Codes(fc): CLRDSP 13h command function
+PATTST 16h pattern test
+RDLN 17h read line data
+Response Codes: ACK 10h ACK function status from display NACK 1Ah Not ACK function
+status from display
+Data Command: Send Line-Data: #stx#ADR#dat#effect(1chr)#(data)#csum#etx
+Function command: Clear Display #stx#ADR#cmd#fc#csum#etx
+• Bold & Underlined bytes are used to generate checksum. i.e. all bytes except stx, etx & CSUM itself; are
+successively x-ored with &H00. The computed checksum byte is substituted as CSUM. (CSUM =
+&H00.xor.
+byte1 .xor. byte2 .xor. ……..till last chr before csum)
+COMMANDS AND FORMATS:
+• Host PC sends various commands & data to display.
+• The data/command strings must be sent without any break in communication.
+• On receipt of string, display performs integrity check for string. o Receipt of full string (by ETX
+character as last byte).
+o Verification of CSUM, checksum.
+• If integrity check is passed, then respective action is taken.
+• If DSP-address matched but CSUM check fails, NACK is sent back and command is not executed.
+• If DSP-address matched and CSUM check passes, respective action is performed. And ACK is sent.
+• If DSP-address doesn’t match, no action is taken & no response is sent.
+Any communication TO/FROM display, will ….
+• Start with STX, then followed by sent-DID, HW-DID, command bytes(2), checksum & will end with ETX.
+• After data/command is sent, respective action is taken after a time-out of 250msec and then response
+is sent. Actual response may be available after 500mses, host must wait for response for that duration.
+Command Flow:
+Host will send a command to display. Display will wait for time-out cycle, then will respond by ACK/NACK
+string.In case of communication error or Display-ID mismatch, display will not respond.
+1. ACK string means display has accepted command and command executed.
+2. If host sends new command w/o checking status, old command execution is stopped OR new command
+is LOST.
+Dtd:201014
+--- page 3 ---
+Dtd:201014
